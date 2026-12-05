@@ -2,7 +2,6 @@ package com.portfolio.llmgateway;
 
 import org.springframework.stereotype.Service;
 
-import java.nio.channels.IllegalSelectorException;
 
 @Service
 public class ChatService {
