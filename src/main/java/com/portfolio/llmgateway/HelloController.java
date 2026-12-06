@@ -20,17 +20,7 @@ public class HelloController {
 
     @PostMapping("/chat")
     public Map<String, String> chat(@Valid @RequestBody ChatRequest request) {
-        String reply = chatService.getReply(request);
-        String modelUsed;
 
-        if (request.simulatePrimaryFailure()) {
-            modelUsed = "demo-backup";
-        } else {
-            modelUsed = "demo-primary";
-        }
-        return Map.of(
-                "reply", reply,
-                "modelUsed", modelUsed
-        );
+    return chatService.getReply(request);
     }
 }
