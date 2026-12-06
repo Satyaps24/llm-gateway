@@ -8,7 +8,7 @@ A Java and Spring Boot project that demonstrates how an API can try a primary ch
 
 - Check whether the API is running with `GET /hello`
 - Send a chat message with `POST /chat`
-- Simulate a primary service failure and see the backup reply
+- Simulate a primary service failure and see the backup reply.
 
 ## Technology
 
