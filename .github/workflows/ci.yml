@@ -27,4 +27,6 @@ jobs:
       - name: Run tests
         env:
           GOOGLE_API_KEY: ci-placeholder-not-a-real-key
+          GROQ_API_KEY: ci-placeholder-not-a-real-key
         run: ./mvnw --batch-mode --no-transfer-progress test
+
