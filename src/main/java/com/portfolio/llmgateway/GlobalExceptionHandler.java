@@ -30,4 +30,15 @@ public class GlobalExceptionHandler {
         }
         return Map.of("error", message);
     }
+
+    @ExceptionHandler(IllegalStateException.class)
+    @ResponseStatus(HttpStatus.BAD_GATEWAY)
+    public Map<String, String> handleProviderFailure(
+            IllegalStateException exception
+    ) {
+        return Map.of(
+                "error",
+                "Both AI providers are currently unavailable. Please try again later."
+        );
+    }
 }

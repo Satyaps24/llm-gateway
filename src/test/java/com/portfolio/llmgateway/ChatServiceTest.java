@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -77,6 +78,30 @@ class ChatServiceTest {
 
         assertEquals("Backup explanation", result.get("reply"));
         assertEquals("demo-backup", result.get("modelUsed"));
+        verify(primaryProvider).generateReply("Explain vector search");
+        verify(backupProvider).generateReply("Explain vector search");
+    }
+
+    @Test
+    void throwsAnErrorWhenBothProvidersFail() {
+        ChatProvider primaryProvider = mock(ChatProvider.class);
+        ChatProvider backupProvider = mock(ChatProvider.class);
+
+        when(primaryProvider.generateReply("Explain vector search"))
+                .thenThrow(new IllegalStateException("Gemini request failed"));
+        when(backupProvider.generateReply("Explain vector search"))
+                .thenThrow(new IllegalStateException("Groq request failed"));
+
+        ChatService chatService =
+                new ChatService(primaryProvider, backupProvider);
+
+        ChatRequest request =
+                new ChatRequest("Explain vector search", false);
+
+        assertThrows(
+                IllegalStateException.class,
+                () -> chatService.getReply(request)
+        );
         verify(primaryProvider).generateReply("Explain vector search");
         verify(backupProvider).generateReply("Explain vector search");
     }

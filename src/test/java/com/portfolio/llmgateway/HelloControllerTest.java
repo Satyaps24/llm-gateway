@@ -66,4 +66,23 @@ class HelloControllerTest {
                                 """))
                 .andExpect(status().isBadRequest());
     }
+
+    @Test
+    void chatEndpointReturnsBadGatewayWhenProvidersAreUnavailable() throws Exception {
+        when(chatService.getReply(any(ChatRequest.class)))
+                .thenThrow(new IllegalStateException("Backup provider failed"));
+
+        mockMvc.perform(post("/chat")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "message": "Hello",
+                                  "simulatePrimaryFailure": false
+                                }
+                                """))
+                .andExpect(status().isBadGateway())
+                .andExpect(jsonPath("$.error").value(
+                        "Both AI providers are currently unavailable. Please try again later."
+                ));
+    }
 }
