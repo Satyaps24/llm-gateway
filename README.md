@@ -10,6 +10,7 @@ This learning project demonstrates a common AI application pattern: connect to a
 - Send a chat message to Gemini with `POST /chat`
 - Fall back to Groq if Gemini fails
 - Simulate a Gemini failure to try the Groq fallback
+- Apply time limits to requests made to both AI providers
 - Validate incoming chat messages
 - Return the provider name with each response
 
@@ -22,6 +23,14 @@ This learning project demonstrates a common AI application pattern: connect to a
 5. The API returns the reply and the provider name in `modelUsed`.
 
 Set `simulatePrimaryFailure` to `true` to deliberately skip the Gemini call and exercise the Groq fallback. Set it to `false` for the normal Gemini path.
+
+## Provider timeouts
+
+- Gemini has a 30-second request timeout and one attempt. If it fails or times out, the gateway moves to Groq.
+- Groq has a 5-second connection timeout and a 30-second response timeout.
+- If Groq also fails or times out, the API returns `502 Bad Gateway` with a clear error message.
+
+A timeout is like a timer: the gateway stops waiting after the limit, so a slow provider does not hold the request open indefinitely.
 
 ## Providers
 
